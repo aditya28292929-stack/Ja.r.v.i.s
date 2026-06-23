@@ -1,0 +1,67 @@
+{
+  "name": "JARVIS · Claude AI",
+  "short_name": "JARVIS",
+  "description": "Claude AI — Full JARVIS HUD with voice control, device integration, and offline intelligence",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#06040f",
+  "theme_color": "#8b5cf6",
+  "id": "jarvis-claude-ai",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Voice Mode",
+      "short_name": "Voice",
+      "description": "Start JARVIS in voice control mode",
+      "url": "./?mode=voice",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Quick Chat",
+      "short_name": "Chat",
+      "description": "Open JARVIS chat panel",
+      "url": "./?mode=chat",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Device Control",
+      "short_name": "Control",
+      "description": "Open device control panel",
+      "url": "./?mode=device",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["productivity", "utilities", "entertainment"],
+  "handle_links": "preferred",
+  "protocol_handlers": [
+    { "protocol": "web+jarvis", "url": "./?query=%s" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "text/plain": [".txt"],
+        "image/*": [".jpg", ".jpeg", ".png", ".gif", ".webp"]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "edge_side_panel": {
+    "preferred_width": 480
+  }
+}
